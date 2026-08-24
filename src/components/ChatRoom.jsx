@@ -1,139 +1,121 @@
-import { useState, useEffect } from "react";
-import { auth, loginWithGoogle, logout, db } from "../firebase";
-import { onAuthStateChanged } from "firebase/auth";
-import {
-  collection,
-  addDoc,
-  onSnapshot,
-  query,
-  orderBy,
-  serverTimestamp
-} from "firebase/firestore";
-
-
 export default function ChatRoom() {
-  const [user, setUser] = useState(null);
-  const [message, setMessage] = useState("");
-  const [messages, setMessages] = useState([]);
+  const flowers = [
+    { left: "8%",  color: "#f28ba0", delay: "0s",   scale: 0.9 },
+    { left: "20%", color: "#ffd166", delay: "0.4s", scale: 1.1 },
+    { left: "33%", color: "#c792ea", delay: "0.9s", scale: 0.85 },
+    { left: "47%", color: "#f28ba0", delay: "0.2s", scale: 1.0 },
+    { left: "60%", color: "#8ecae6", delay: "1.1s", scale: 0.95 },
+    { left: "73%", color: "#ffd166", delay: "0.6s", scale: 1.05 },
+    { left: "86%", color: "#c792ea", delay: "1.4s", scale: 0.9 },
+  ];
 
-  // Cek login
-  useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (u) => setUser(u));
-    return () => unsub();
-  }, []);
-
-  // Ambil pesan real-time
-  useEffect(() => {
-    const q = query(collection(db, "messages"), orderBy("createdAt"));
-    const unsub = onSnapshot(q, (snapshot) => {
-      setMessages(snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() })));
-    });
-    return () => unsub();
-  }, []);
-
-  // Kirim pesan
-  const sendMessage = async (e) => {
-    e.preventDefault();
-    if (!message.trim()) return;
-
-    await addDoc(collection(db, "messages"), {
-      text: message,
-      uid: user.uid,
-      displayName: user.displayName,
-      photoURL: user.photoURL,
-      createdAt: serverTimestamp()
-    });
-    setMessage("");
-  };
+  const butterflies = [
+    { top: "20%", delay: "0s", duration: "9s" },
+    { top: "35%", delay: "3s", duration: "11s" },
+  ];
 
   return (
-    <div className="bg-zinc-900 border border-gray-700 p-6 rounded-xl shadow-lg max-w-xl mx-auto mt-5">
-      <h2 className="text-2xl font-bold text-center mb-4 text-white">💬 Chat Room</h2>
+    <div className="relative bg-zinc-900 border border-gray-700 p-6 rounded-xl shadow-lg max-w-xl mx-auto mt-5 overflow-hidden">
+      <h2 className="text-2xl font-bold text-center mb-4 text-white"></h2>
 
-      {/* Header user */}
-      {user && (
-        <div className="flex justify-between items-center mb-4 border-b border-gray-700 pb-3">
-          <div className="flex items-center gap-3">
-            <img src={user.photoURL} alt="avatar" className="w-10 h-10 rounded-full" />
-            <span className="text-white font-semibold">{user.displayName}</span>
-          </div>
-          <button
-            onClick={logout}
-            className="bg-red-600 px-4 py-1 rounded-full text-white hover:bg-red-700"
-          >
-            Logout
-          </button>
-        </div>
-      )}
+      <div className="relative h-72 rounded-lg border border-gray-700 overflow-hidden bg-gradient-to-b from-[#bfe8f9] via-[#d7f2e3] to-[#eaf7d9]">
+        {/* Matahari lembut */}
+        <div className="absolute top-5 right-8 w-14 h-14 rounded-full bg-[#fff2b0] shadow-[0_0_30px_10px_rgba(255,230,150,0.6)] animate-glow" />
 
-      {/* Area pesan */}
-      <div className="h-72 overflow-y-auto border border-gray-700 p-3 rounded-lg bg-zinc-800 mb-4 space-y-3">
-        {messages.map((msg) => (
+        {/* Awan */}
+        <div className="absolute top-8 left-10 w-16 h-6 bg-white/80 rounded-full blur-[1px] animate-drift" />
+        <div className="absolute top-14 left-24 w-10 h-5 bg-white/70 rounded-full blur-[1px] animate-drift" style={{ animationDelay: "2s", animationDuration: "16s" }} />
+
+        {/* Kupu-kupu */}
+        {butterflies.map((b, i) => (
           <div
-            key={msg.id}
-            className={`flex gap-2 ${msg.uid === user?.uid ? "justify-end" : "justify-start"}`}
+            key={i}
+            className="absolute animate-flutter"
+            style={{ top: b.top, left: "-8%", animationDelay: b.delay, animationDuration: b.duration }}
           >
-            {msg.uid !== user?.uid && (
-              <img
-                src={msg.photoURL || "https://via.placeholder.com/40"}
-                alt="avatar"
-                className="w-8 h-8 rounded-full"
-              />
-            )}
-            <div
-              className={`p-3 rounded-lg max-w-[75%] ${
-                msg.uid === user?.uid
-                  ? "bg-blue-500 text-white"
-                  : "bg-gray-700 text-white"
-              }`}
-            >
-              <div className="text-xs opacity-70 mb-1">{msg.displayName}</div>
-              <div>{msg.text}</div>
-            </div>
-            {msg.uid === user?.uid && (
-              <img
-                src={msg.photoURL || "https://via.placeholder.com/40"}
-                alt="avatar"
-                className="w-8 h-8 rounded-full"
-              />
-            )}
+            <svg width="20" height="16" viewBox="0 0 20 16">
+              <g className="animate-wing">
+                <ellipse cx="6" cy="8" rx="6" ry="5" fill="#f28ba0" opacity="0.9" />
+                <ellipse cx="14" cy="8" rx="6" ry="5" fill="#8ecae6" opacity="0.9" />
+              </g>
+              <rect x="9" y="4" width="2" height="9" rx="1" fill="#4a3b2a" />
+            </svg>
           </div>
         ))}
+
+        {/* Rerumputan bawah */}
+        <svg viewBox="0 0 400 60" preserveAspectRatio="none" className="absolute bottom-0 left-0 w-full h-16">
+          <path d="M0,60 L0,25 Q100,5 200,22 T400,15 L400,60 Z" fill="#8fc76b" />
+        </svg>
+
+        {/* Bunga-bunga */}
+        <div className="absolute bottom-0 left-0 w-full h-24 flex items-end">
+          {flowers.map((f, i) => (
+            <div
+              key={i}
+              className="absolute bottom-2 animate-sway origin-bottom"
+              style={{ left: f.left, animationDelay: f.delay, transform: `scale(${f.scale})` }}
+            >
+              <svg width="24" height="46" viewBox="0 0 24 46">
+                <line x1="12" y1="46" x2="12" y2="18" stroke="#4c9a4c" strokeWidth="2.5" />
+                <path d="M12 30 Q4 26 6 34" stroke="#4c9a4c" strokeWidth="2" fill="none" />
+                <g transform="translate(12,12)">
+                  {[0, 72, 144, 216, 288].map((deg) => (
+                    <ellipse
+                      key={deg}
+                      cx="0" cy="-7" rx="4.5" ry="7"
+                      fill={f.color}
+                      transform={`rotate(${deg})`}
+                    />
+                  ))}
+                  <circle cx="0" cy="0" r="4" fill="#fff3b0" />
+                </g>
+              </svg>
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* Form login / kirim pesan */}
-      {user ? (
-        <form onSubmit={sendMessage} className="flex gap-2 flex-wrap sm:flex-nowrap w-full">
-          <input
-            type="text"
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            placeholder="Ketik pesan..."
-            className="flex-1 min-w-0 p-2 rounded-lg bg-zinc-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
-          <button
-            type="submit"
-            className="bg-green-600 px-4 py-2 rounded-lg text-white hover:bg-green-700 w-full sm:w-auto"
-          >
-            Send
-          </button>
-        </form>
-      ) : (
-        <div className="flex flex-col items-center justify-center gap-4">
-          <button
-            onClick={loginWithGoogle}
-            className="flex items-center gap-3 bg-white text-gray-800 px-5 py-2 rounded-full shadow hover:bg-gray-200 transition"
-          >
-            <img
-              src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-              alt="Google logo"
-              className="w-5 h-5"
-            />
-            Login with Google
-          </button>
-          <p className="text-sm text-gray-400">Login untuk mengirim pesan</p>
-        </div>
-      )}
+      <p className="text-sm text-gray-400 text-center mt-4">
+        Have a nice day!🌸 🦋 
+      </p>
+
+      <style>{`
+        @keyframes sway {
+          0%, 100% { rotate: -4deg; }
+          50% { rotate: 4deg; }
+        }
+        @keyframes drift {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(30px); }
+        }
+        @keyframes glow {
+          0%, 100% { box-shadow: 0 0 30px 10px rgba(255,230,150,0.6); }
+          50% { box-shadow: 0 0 40px 16px rgba(255,230,150,0.85); }
+        }
+        @keyframes flutter {
+          0%   { transform: translate(0, 0); }
+          25%  { transform: translate(90px, -14px); }
+          50%  { transform: translate(180px, 6px); }
+          75%  { transform: translate(270px, -10px); }
+          100% { transform: translate(380px, 0); }
+        }
+        @keyframes wing {
+          0%, 100% { transform: scaleX(1); }
+          50% { transform: scaleX(0.6); }
+        }
+        .animate-sway { animation: sway 3s ease-in-out infinite; transform-box: fill-box; }
+        .animate-drift { animation: drift 12s ease-in-out infinite alternate; }
+        .animate-glow { animation: glow 4s ease-in-out infinite; }
+        .animate-flutter { animation: flutter linear infinite; }
+        .animate-wing { animation: wing 0.3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+        @media (prefers-reduced-motion: reduce) {
+          .animate-sway, .animate-drift, .animate-glow, .animate-flutter, .animate-wing {
+            animation: none !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }

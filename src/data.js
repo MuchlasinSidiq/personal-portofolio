@@ -188,12 +188,12 @@ export const listProyek = [
   {
     id: 6,
     image: Proyek6,
-    title: "Coffee Shop Website",
-    subtitle: "A fully functional website designed for a coffee shop, enabling...",
-    fullDescription: "A fully functional website designed for a coffee shop, enabling customers to explore the menu, learn about the shop's story, and place orders online. The project focused on creating an attractive and modern interface, integrating responsive design for mobile and desktop, and ensuring smooth navigation for users. This website not only improved customer experience but also supported the coffee shop's digital presence and business growth.",
+    title: "App todo",
+    subtitle: "An application for managing tasks and schedule reminders to help users organize their daily activities.",
+    fullDescription: "A Todo application designed to help users manage tasks, organize schedules, and set reminders for daily activities. The application features a modern and simple interface that allows users to easily add, edit, complete, and delete tasks and schedule reminders. The project focuses on providing a user-friendly experience and helping users stay organized and avoid missing important tasks or schedules.",
     borderColor: "#10B981",
     gradient: "linear-gradient(180deg, #10B981, #000)",
-    url: "https://github.com/rissss21",
+    url: "https://github.com/MuchlasinSidiq/todo-app",
     dad: "600",
   },
 ];
