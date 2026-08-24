@@ -10,22 +10,16 @@ import Tools1 from "/assets/tools/vscode.png";
 import Tools2 from "/assets/tools/reactjs.png";
 import Tools3 from "/assets/tools/nextjs.png";
 import Tools4 from "/assets/tools/tailwind.png";
-import Tools5 from "/assets/tools/bootstrap.png";
 import Tools6 from "/assets/tools/js.png";
 import Tools7 from "/assets/tools/nodejs.png";
 import Tools8 from "/assets/tools/github.png";
-import Tools9 from "/assets/tools/ai.png";
 import Tools10 from "/assets/tools/canva.png";
 import Tools11 from "/assets/tools/figma.png";
-import Tools12 from "/assets/tools/kotlin.png";
 import Tools13 from "/assets/tools/firebase.png";
 import Tools14 from "/assets/tools/html.png";
 import Tools15 from "/assets/tools/css.png";
-import Tools16 from "/assets/tools/ts.png";
-import Tools17 from "/assets/tools/php.png";
 import Tools18 from "/assets/tools/vite.png";
 import Tools19 from "/assets/tools/mysql.png";
-
 
 export const listTools = [
   {
@@ -57,109 +51,74 @@ export const listTools = [
     dad: "400",
   },
   {
-    id: 5,
-    gambar: Tools5,
-    nama: "Bootstrap",
-    ket: "Framework",
-    dad: "500",
-  },
-  {
     id: 6,
     gambar: Tools6,
     nama: "Javascript",
     ket: "Language",
-    dad: "600",
+    dad: "500",
   },
   {
     id: 7,
     gambar: Tools7,
     nama: "Node JS",
     ket: "Javascript Runtime",
-    dad: "700",
+    dad: "600",
   },
   {
     id: 8,
     gambar: Tools8,
     nama: "Github",
     ket: "Repository",
-    dad: "800",
-  },
-  {
-    id: 9,
-    gambar: Tools9,
-    nama: "Adobe Illustrator",
-    ket: "Design App",
-    dad: "900",
+    dad: "700",
   },
   {
     id: 10,
     gambar: Tools10,
     nama: "Canva",
     ket: "Design App",
-    dad: "1000",
+    dad: "800",
   },
   {
     id: 11,
     gambar: Tools11,
     nama: "Figma",
     ket: "Design App",
-    dad: "1100",
-  },
-  {
-    id: 12,
-    gambar: Tools12,
-    nama: "Kotlin",
-    ket: "Language",
-    dad: "1200",
+    dad: "900",
   },
   {
     id: 13,
     gambar: Tools13,
     nama: "Firebase",
     ket: "Framework",
-    dad: "1300",
+    dad: "1000",
   },
   {
     id: 14,
     gambar: Tools14,
     nama: "HTML",
     ket: "Language",
-    dad: "1400",
+    dad: "1100",
   },
   {
     id: 15,
     gambar: Tools15,
     nama: "CSS",
     ket: "Language",
-    dad: "1500",
-  },
-  {
-    id: 16,
-    gambar: Tools16,
-    nama: "TypeScript",
-    ket: "Language",
-    dad: "1600",
-  },
-  {
-    id: 17,
-    gambar: Tools17,
-    nama: "PHP",
-    ket: "Language",
-    dad: "1700",
+    dad: "1200",
   },
   {
     id: 18,
     gambar: Tools18,
     nama: "Vite",
     ket: "Framework",
-    dad: "1800",
+    dad: "1300",
   },
   {
     id: 19,
     gambar: Tools19,
     nama: "MySql",
     ket: "Framework",
-    dad: "1900",
+    dad: "1400",
   },
 ];
 
@@ -174,56 +133,56 @@ export const listProyek = [
   {
     id: 1,
     image: Proyek1,
-    title: "AIS Detection App",
-    subtitle: "A mobile application powered by Artificial Intelligence...",
-    fullDescription:"A mobile application powered by Artificial Intelligence and Machine Learning, developed to assist in the early detection of Adolescent Idiopathic Scoliosis (AIS). By analyzing patient data and patterns, the app provides predictions that can help doctors and patients take preventive measures. This project demonstrates the role of AI in modern healthcare by improving accuracy, accessibility, and efficiency in medical diagnosis.",
+    title: "Noor App",
+    subtitle: "A mobile application designed to support daily Islamic activities.",
+    fullDescription: "A mobile Islamic application designed to help Muslims with their daily religious activities. Noor App provides various useful features such as prayer times, daily prayers and duas, digital tasbih, and other Islamic resources. The application is designed to make it easier for users to access and practice Islamic activities in a simple, modern, and accessible way",
     borderColor: "#3B82F6",
     gradient: "linear-gradient(145deg, #3B82F6, #000)",
-    url: "https://github.com/rissss21",
+    url: "https://github.com/MuchlasinSidiq/noor-app",
     dad: "100",
   },
   {
     id: 2,
     image: Proyek2,
-    title: "IoT Air Quality Monitoring",
-    subtitle: "A smart IoT system designed to measure and analyze air quality...",
-    fullDescription:"A smart IoT system designed to measure and analyze air quality using sensors connected to a mobile application. The app provides real-time updates on air quality levels, empowering users to make healthier lifestyle decisions based on environmental conditions. This project showcases the potential of IoT in addressing environmental and public health issues.",
+    title: "Network Attack Dashboard (Network Attack Monitoring Simulation)",
+    subtitle: "A real-time network attack monitoring and simulation dashboard.",
+    fullDescription: "A network attack monitoring and simulation dashboard designed to monitor network activity and detect potential cyber attacks in real time. The system simulates and visualizes various types of attacks, including Brute Force, DDoS, and other network threats. It provides real-time monitoring, attack detection, traffic analysis, and the ability to block suspicious attacks, helping users understand and respond to network security threats effectively.",
     borderColor: "#10B981",
     gradient: "linear-gradient(180deg, #10B981, #000)",
-    url: "https://github.com/rissss21",
+    url: "https://github.com/MuchlasinSidiq/ssg-netwatch",
     dad: "200",
   },
   {
     id: 3,
     image: Proyek3,
-    title: "IoT Heartbeat Monitoring System",
-    subtitle: "An IoT-based healthcare project developed to measure and monitor...",
-    fullDescription:"An IoT-based healthcare project developed to measure and monitor heart rate in real-time. The system connects sensors to a local web server, enabling users and healthcare providers to track data directly from a web interface. This project highlights the integration of hardware and software to create efficient medical solutions that can be applied in local clinics or personal health monitoring.",
+    title: "Restaurant Order Management System",
+    subtitle: "A web-based restaurant order management system designed to simplify and manage the ordering process efficiently.",
+    fullDescription: "A web-based restaurant order management system developed to manage customer orders, menu items, and the overall ordering process efficiently. The system is designed to help restaurant staff organize incoming orders and improve service efficiency through a simple and user-friendly interface. This project demonstrates the implementation of a digital ordering system that integrates frontend and backend technologies to support restaurant operations.",
     borderColor: "#3B82F6",
     gradient: "linear-gradient(145deg, #3B82F6, #000)",
-    url: "https://github.com/rissss21",
+    url: "https://github.com/MuchlasinSidiq/restaurant-order-management-system",
     dad: "300",
   },
   {
     id: 4,
     image: Proyek4,
-    title: "Personal Web Portfolio",
-    subtitle: "An interactive web portfolio showcasing my professional journey...",
-    fullDescription:"An interactive web portfolio showcasing my professional journey, skills, and projects. Designed with a clean yet modern aesthetic, the portfolio highlights my technical expertise in web development, software engineering, and IoT. The site also serves as a central hub for potential employers and collaborators to explore my works, reflecting both my creativity and technical precision.",
+    title: "Stock Streaming Dashboard",
+    subtitle: "A real-time stock streaming dashboard that displays live market data, price movements, and stock analytics using API integration.",
+    fullDescription: "An interactive web portfolio showcasing my professional journey, skills, and projects. Designed with a clean yet modern aesthetic, the portfolio highlights my technical expertise in web development, software engineering, and IoT. The site also serves as a central hub for potential employers and collaborators to explore my works, reflecting both my creativity and technical precision.",
     borderColor: "#10B981",
     gradient: "linear-gradient(180deg, #10B981, #000)",
     url: "https://github.com/rissss21",
     dad: "400",
   },
-    {
+  {
     id: 5,
     image: Proyek5,
-    title: "Color Blindness Detection App",
-    subtitle: "A cross-platform application available on both mobile and desktop...",
-    fullDescription:"A cross-platform application available on both mobile and desktop, created to help identify different types of color blindness through color recognition tests. The app provides users with instant results, making it useful for educational, medical, and self-assessment purposes. Its intuitive design and accessibility aim to support individuals in understanding and managing color vision deficiencies.",
+    title: "Personal Web Portfolio",
+    subtitle: "A modern personal portfolio website showcasing my profile, skills, projects, and contact information.",
+    fullDescription: "A modern and interactive personal web portfolio designed to showcase my professional profile, technical skills, and development projects. The website includes an About section that introduces my background and experience, a Skills section highlighting my technical expertise, a Projects section presenting my completed works, and a Contact section for potential employers, clients, and collaborators. The portfolio is designed with a clean, responsive, and modern interface to provide an engaging user experience across desktop and mobile devices.",
     borderColor: "#3B82F6",
     gradient: "linear-gradient(145deg, #3B82F6, #000)",
-    url: "https://github.com/rissss21",
+    url: "https://github.com/MuchlasinSidiq/stock-stream",
     dad: "500",
   },
   {
@@ -231,7 +190,7 @@ export const listProyek = [
     image: Proyek6,
     title: "Coffee Shop Website",
     subtitle: "A fully functional website designed for a coffee shop, enabling...",
-    fullDescription:"A fully functional website designed for a coffee shop, enabling customers to explore the menu, learn about the shop’s story, and place orders online. The project focused on creating an attractive and modern interface, integrating responsive design for mobile and desktop, and ensuring smooth navigation for users. This website not only improved customer experience but also supported the coffee shop’s digital presence and business growth.",
+    fullDescription: "A fully functional website designed for a coffee shop, enabling customers to explore the menu, learn about the shop's story, and place orders online. The project focused on creating an attractive and modern interface, integrating responsive design for mobile and desktop, and ensuring smooth navigation for users. This website not only improved customer experience but also supported the coffee shop's digital presence and business growth.",
     borderColor: "#10B981",
     gradient: "linear-gradient(180deg, #10B981, #000)",
     url: "https://github.com/rissss21",
