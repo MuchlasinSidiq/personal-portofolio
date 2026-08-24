@@ -129,6 +129,7 @@
   background-repeat: repeat;
 }
 
+
 .pc-shine::before,
 .pc-shine::after {
   content: '';

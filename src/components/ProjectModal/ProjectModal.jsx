@@ -15,6 +15,7 @@ const ProjectModal = ({ isOpen, onClose, project }) => {
     }, 300);
   };
 
+  
   // Mencegah scroll di background saat modal terbuka
   useEffect(() => {
     if (isOpen) {
